@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ff00;
+  font-family: monospace;
+}
+
+/* Login screen */
+#login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+input {
+  background: black;
+  border: 1px solid #00ff00;
+  color: #00ff00;
+  padding: 8px;
+  margin: 5px;
+}
+
+button {
+  background: #00ff00;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+}
+
+/* Terminal */
+#terminal {
+  display: none;
+  padding: 10px;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* Progress bar */
+#bar {
+  width: 0%;
+  height: 8px;
+  background: lime;
+  margin-top: 10px;
+}
+
+/* Cursor */
+.cursor {
+  display: inline-block;
+  width: 8px;
+  background: #00ff00;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <h2>Secure Access</h2>
+  <input placeholder="Username">
+  <input type="password" placeholder="Password">
+  <button onclick="start()">Login</button>
+</div>
+
+<!-- TERMINAL -->
+<div id="terminal"></div>
+
+<script>
+let terminal = document.getElementById("terminal");
+
+// Start system
+function start() {
+  document.getElementById("login").style.display = "none";
+  terminal.style.display = "block";
+
+  typeLine("> Initializing system...", () => {
+    typeLine("> Connecting to server...", () => {
+      typeLine("> Access Granted ✔", () => {
+        scanFiles();
+      });
+    });
+  });
+}
+
+// Typing effect
+function typeLine(text, callback) {
+  let i = 0;
+  let p = document.createElement("p");
+  terminal.appendChild(p);
+
+  function type() {
+    if (i < text.length) {
+      p.innerHTML += text[i];
+      i++;
+      setTimeout(type, 30);
+    } else {
+      if (callback) callback();
+    }
+  }
+  type();
+}
+
+// File scanning
+function scanFiles() {
+  let i = 1;
+
+  let scan = setInterval(() => {
+    addLine("Scanning file_" + i + ".sys ✔");
+    i++;
+
+    if (i > 20) {
+      clearInterval(scan);
+      systemStats();
+    }
+
+  }, 100);
+}
+
+// Add line
+function addLine(text) {
+  let p = document.createElement("p");
+  p.innerText = text;
+  terminal.appendChild(p);
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+// System stats
+function systemStats() {
+  let stats = setInterval(() => {
+    addLine("CPU: " + Math.floor(Math.random()*100) + "% | RAM: " + Math.floor(Math.random()*100) + "% | NET: " + Math.floor(Math.random()*200) + "MB/s");
+  }, 500);
+
+  setTimeout(() => {
+    clearInterval(stats);
+    progressBar();
+  }, 4000);
+}
+
+// Progress bar
+function progressBar() {
+  let bar = document.createElement("div");
+  bar.id = "bar";
+  terminal.appendChild(bar);
+
+  let width = 0;
+  let load = setInterval(() => {
+    width++;
+    bar.style.width = width + "%";
+    if (width >= 100) {
+      clearInterval(load);
+      finalPhase();
+    }
+  }, 30);
+}
+
+// Final logs
+function finalPhase() {
+  typeLine("> Transferring Data...", () => {
+    let loop = setInterval(() => {
+      addLine("DATA >> " + randomIP());
+    }, 100);
+
+    setTimeout(() => {
+      clearInterval(loop);
+      addLine("✔ Process Completed");
+      addLine("😄 Demo Interface - Just for Fun");
+    }, 4000);
+  });
+}
+
+// Random IP
+function randomIP() {
+  return Math.floor(Math.random()*255)+"."+
+         Math.floor(Math.random()*255)+"."+
+         Math.floor(Math.random()*255)+"."+
+         Math.floor(Math.random()*255);
+}
+</script>
+
+</body>
+  </html>
